@@ -6,8 +6,9 @@ resource "aws_instance" "frontend" {
   vpc_security_group_ids = [var.security_group_id]
   user_data = <<-EOF
               #!/bin/bash
+              set -e
               yum update -y
-              dnf install nodejs -y
+              yum install nodejs -y
               yum install -y nginx
               systemctl start nginx
               systemctl enable nginx

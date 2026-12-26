@@ -7,7 +7,7 @@ resource "aws_lb_target_group" "back_end" {
 
 resource "aws_lb" "back_end" {
   name               = var.alb_name
-  internal           = false
+  internal           = true
   load_balancer_type = "application"
   security_groups    = [var.security_group_id]
   subnets            = var.subnets

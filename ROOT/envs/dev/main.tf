@@ -32,7 +32,7 @@ aws_region = "us-east-1"
 ami = "ami-03bb220679d2049ac"
 instance_type = "t3.micro"
 key_name = "us-east-1"
-subnet_id = module.vpc.public_subnets[0]
+subnet_id = module.vpc.private_web_subnets[0]
 security_group_id = module.vpc.bastion_sg_id
 associate_public_ip_address = false
 }
@@ -46,7 +46,7 @@ aws_region = "us-east-1"
 ami = "ami-03bb220679d2049ac"
 instance_type = "t3.micro"
 key_name = "us-east-1"
-subnet_id = module.vpc.public_subnets[0]
+subnet_id = module.vpc.private_app_subnets[0]
 security_group_id = module.vpc.bastion_sg_id
 associate_public_ip_address = false
 }
@@ -185,8 +185,8 @@ project_name = "books-three-tier"
 
 # Frontend
 frontend_launch_template_id = module.frontend_launchtemplate.frontend_launch_template_id
-web_subnet_1_id             = module.vpc.public_subnets[0]
-web_subnet_2_id             = module.vpc.public_subnets[1]
+web_subnet_1_id             = module.vpc.private_web_subnets[0]
+web_subnet_2_id             = module.vpc.private_web_subnets[1]
 frontend_target_group_arn   = module.frontend_alb.alb_target_group_arn
 
 frontend_desired_capacity = 1
