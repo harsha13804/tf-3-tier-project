@@ -42,3 +42,19 @@ resource "aws_db_instance" "book-rds" {
     Name = "${var.project_name}-rds"
   }
 }
+
+# --------------------------
+# RDS Read Replica
+# --------------------------
+
+resource "aws_db_instance" "book-rds-replica" {
+  identifier = "${var.identifier}-replica"
+  replicate_source_db = aws_db_instance.book-rds.identifier
+  instance_class = var.instance_class
+  publicly_accessible = false
+  skip_final_snapshot = true
+  vpc_security_group_ids = [var.rds_sg_id]
+  tags = {
+    Name = "${var.project_name}-rds-replica"
+  }
+}

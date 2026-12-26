@@ -29,3 +29,8 @@ variable "security_group_id" {
   description = "Security group ID for the bastion host"
   type        = string
 }
+
+ variable "associate_public_ip_address" {
+   description = "Public IP Association"
+   type = string
+ }

@@ -4,7 +4,7 @@
 # ─────────────────────────────
 
 module "vpc" {
-  source   = "../../modules/infrastructure"
+source   = "../../modules/infrastructure"
 aws_region = "us-east-1"
 vpc_cidr = "10.0.0.0/16"
 vpc_name = "prod-vpc"
@@ -24,31 +24,31 @@ vpc_id            = module.vpc.vpc_id
 
 
 # ────────────────────────────
-# frontend ec2 instance public
+# frontend ec2 instance private
 # ─────────────────────────────
 module "frontend-ec2" {
 source = "../../modules/frontend/ec2"
 aws_region = "us-east-1"
-ami = "ami-00ca32bbc84273381"
+ami = "ami-03bb220679d2049ac"
 instance_type = "t3.micro"
 key_name = "us-east-1"
 subnet_id = module.vpc.public_subnets[0]
 security_group_id = module.vpc.bastion_sg_id
-
+associate_public_ip_address = false
 }
 
 # ────────────────────────────
-# backend ec2 instance public
+# backend ec2 instance private
 # ─────────────────────────────
 module "backend-ec2" {
 source = "../../modules/backend/ec2"
 aws_region = "us-east-1"
-ami = "ami-00ca32bbc84273381"
+ami = "ami-03bb220679d2049ac"
 instance_type = "t3.micro"
 key_name = "us-east-1"
 subnet_id = module.vpc.public_subnets[0]
 security_group_id = module.vpc.bastion_sg_id
-
+associate_public_ip_address = false
 }
 # ────────────────────────────
 # AWS Bastion Host
@@ -56,7 +56,7 @@ security_group_id = module.vpc.bastion_sg_id
 module "bastion" {
 source = "../../modules/bastion"
 aws_region = "us-east-1"
-ami = "ami-00ca32bbc84273381"
+ami = "ami-03bb220679d2049ac"
 instance_type = "t3.micro"
 key_name = "us-east-1"
 subnet_id = module.vpc.public_subnets[0]
